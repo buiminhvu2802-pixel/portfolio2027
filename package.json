@@ -1,0 +1,14 @@
+{
+  "name": "portfolio2027",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Portfolio 2027 — Neo-Future Vector UI (Neon + Carbon + Opus 5.5 Orchestrated Build)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

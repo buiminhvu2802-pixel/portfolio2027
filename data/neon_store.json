@@ -1,0 +1,444 @@
+{
+  "anomalies": [
+    {
+      "id": 1,
+      "code": "ANOMALY 01",
+      "tag": "UI OVERLOAD",
+      "title": "My product looks busy yet feels hard to navigate",
+      "summary": "Dense telemetry panels, unranked badges, and competing callouts bury the primary action. Users burn cognitive energy hunting for where to click first.",
+      "solution": "Rebuild the visual hierarchy with alabaster breathing room, chamfered priority framing, and strict 3-tier contrast locking so critical actions read in under 400ms.",
+      "badgeColor": "#2CE5D8"
+    },
+    {
+      "id": 2,
+      "code": "ANOMALY 02",
+      "tag": "VECTOR DRIFT",
+      "title": "Our product, web portal, and game HUD feel fractured",
+      "summary": "Ad-hoc gradients, mismatched corner radii, and off-spec typography erode flagship authority across landing pages, live apps, and investor decks.",
+      "solution": "Unify every surface under one Neo-Future Vector DNA—standardizing chamfered 45° clip-paths, dual-polarity color tokens, and crisp hairline grid rhythm.",
+      "badgeColor": "#A855F7"
+    },
+    {
+      "id": 3,
+      "code": "ANOMALY 03",
+      "tag": "CONDUIT FRACTURE",
+      "title": "Visitors bounce before experiencing our interactive core",
+      "summary": "Static marketing sections delay value behind walls of generic copy, leaving high-intent founders and players disengaged before the first micro-interaction.",
+      "solution": "Engineer diegetic onboarding conduits—fiber-optic progress nodes, live interactive state previews, and frictionless zero-latency sprint capture.",
+      "badgeColor": "#F43F5E"
+    },
+    {
+      "id": 4,
+      "code": "ANOMALY 04",
+      "tag": "SYSTEM CORE",
+      "title": "Polished Figma concepts degrade during engineering handoff",
+      "summary": "Static mockups leave motion curves, responsive breakpoints, and backend states undefined, forcing engineers to guess and shipping a flat imitation.",
+      "solution": "Deliver production-grade design-to-code architecture: token-driven CSS primitives, reactive ESM components, and Neon Postgres API persistence from day one.",
+      "badgeColor": "#E6B84D"
+    }
+  ],
+  "sprintCohorts": [
+    {
+      "id": "sprint-6",
+      "code": "SPRINT #06",
+      "title": "Live Q1 2027 Design & Build",
+      "status": "OPEN",
+      "badge": "2 Early Slots Left · Custom",
+      "startDate": "January 9, 2027",
+      "schedule": "Weekly Sync · UTC+7 / UTC+0",
+      "slotsLeft": 2,
+      "totalSlots": 6,
+      "ctaLabel": "Book Sprint!",
+      "isFull": false
+    },
+    {
+      "id": "sprint-5",
+      "code": "SPRINT #05",
+      "title": "Q3–Q4 2026 Flagship Archive",
+      "status": "15/15",
+      "badge": "Completed",
+      "startDate": "July 16, 2026",
+      "schedule": "Delivered · 100% On-Time",
+      "slotsLeft": 0,
+      "totalSlots": 15,
+      "ctaLabel": "Full",
+      "isFull": true
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "prj-01",
+      "code": "PRJ-01",
+      "title": "Aetheris RPG HUD & Inventory System",
+      "category": "Game HUD & Spatial Systems",
+      "impactMetric": "-42% Inventory Triage Time",
+      "summary": "Redesigned an action-RPG radial tactical HUD, Astra Codex lore browser, and quick-slot inventory grid for dual gamepad and mouse/keyboard parity at 120 FPS.",
+      "stack": [
+        "Unreal CommonUI",
+        "SVG Vector HUD",
+        "Figma Variables",
+        "GLSL Shader Masks",
+        "State Telemetry"
+      ],
+      "deliverables": [
+        "Concave Corner-Cut HUD Card Kit",
+        "Interactive Astra Codex & Bestiary UI",
+        "Gamepad-First Radial Loadout Matrix",
+        "60/120fps Safe-Zone Motion Spec"
+      ],
+      "architecture": "Tokenized dual-contrast HUD layer separating low-opacity tactical telemetry from high-luminance cyan combat cues, driven by declarative state-machine bindings."
+    },
+    {
+      "id": "prj-02",
+      "code": "PRJ-02",
+      "title": "Chrono-Deck Spatial AI Workspace",
+      "category": "Spatial AI Product Design",
+      "impactMetric": "+3.1x Multi-Agent Flow Velocity",
+      "summary": "Architected an operator console for multi-agent AI orchestration featuring node-linked reasoning graphs, live execution timelines, and instant context-pinning cards.",
+      "stack": [
+        "TypeScript",
+        "React 19",
+        "WebGL Canvas",
+        "Neon Serverless Postgres",
+        "CSS Grid Architecture"
+      ],
+      "deliverables": [
+        "Spatial Canvas & Node Graph System",
+        "Command Palette & Live Agent Stream",
+        "Light Alabaster / Dark Obsidian Dual Theme",
+        "Production REST + Streaming State Layer"
+      ],
+      "architecture": "Hybrid DOM + WebGL viewport layering semantic keyboard-accessible HUD overlays atop a hardware-accelerated spatial graph backed by Neon Postgres checkpoints."
+    },
+    {
+      "id": "prj-03",
+      "code": "PRJ-03",
+      "title": "Neon-Core Design System 2027",
+      "category": "Multi-Theme Design Architecture",
+      "impactMetric": "148 Tokens · 42 Production Primitives",
+      "summary": "Engineered a flagship cross-platform design system uniting warm alabaster editorial clarity with dark-mode holographic cyan instrumentation across web, mobile, and desktop.",
+      "stack": [
+        "W3C Design Tokens",
+        "CSS Custom Properties",
+        "Zero-Dep Web Components",
+        "Figma Dev Mode",
+        "Automated Visual Diffing"
+      ],
+      "deliverables": [
+        "Hexagonal Chamfered Pill Button Suite",
+        "Fiber-Optic Progress Node Primitives",
+        "WCAG AAA Contrast & Typography Scale",
+        "Zero-Runtime Token Compiler Pipeline"
+      ],
+      "architecture": "Single-source JSON token graph compiling directly into CSS custom properties, SVG clip-path geometries, and strict TypeScript component contracts."
+    },
+    {
+      "id": "prj-04",
+      "code": "PRJ-04",
+      "title": "Valkyrie Tactical Web & Game Portal",
+      "category": "Interactive Web & Tactical Portal",
+      "impactMetric": "+64% Pre-Alpha Registration Rate",
+      "summary": "Built the live pre-launch command portal, faction telemetry explorer, and squad reservation backend for a sci-fi tactical extraction title.",
+      "stack": [
+        "Node.js ESM",
+        "Neon Postgres",
+        "CSS Chamfer Geometry",
+        "SVG Micro-Animations",
+        "Edge Caching"
+      ],
+      "deliverables": [
+        "Interactive Faction & Loadout Explorer",
+        "Mission Conduit Onboarding Sequence",
+        "Real-Time Cohort Slot Reservation API",
+        "Sub-800ms First Contentful Paint Build"
+      ],
+      "architecture": "Lightweight ESM frontend hydrated by a zero-overhead Node HTTP gateway and Neon Postgres transactional reservation tables with strict ticket auditing."
+    }
+  ],
+  "conduitStages": [
+    {
+      "roman": "I",
+      "title": "Interface Audit & Vision Lock",
+      "subtitle": "Decode brand DNA",
+      "detail": "Tear down existing screens, diagnose cognitive bottlenecks, and lock the Neo-Future Vector thesis around core user or player KPIs."
+    },
+    {
+      "roman": "II",
+      "title": "Vector Grid & Token Spec",
+      "subtitle": "Lock visual physics",
+      "detail": "Establish Light Alabaster & Dark Obsidian contrast ratios, 45-degree chamfer geometry rules, hairline blueprint grids, and typography rhythm."
+    },
+    {
+      "roman": "III",
+      "title": "Core HUD & Wireframe Build",
+      "subtitle": "Prototype spatial flows",
+      "detail": "Map primary mission loops, navigation hierarchies, and interactive states into clickable structural frames before surface styling."
+    },
+    {
+      "roman": "IV",
+      "title": "Component Forge & Motion",
+      "subtitle": "Engineer live primitives",
+      "detail": "Craft chamfered pills, concave corner-cut HUD cards, fiber-optic conduits, and calibrated micro-motion curves directly in code and Figma."
+    },
+    {
+      "roman": "V",
+      "title": "Edge Integration & Telemetry",
+      "subtitle": "Wire APIs & state",
+      "detail": "Connect live JSON/PostgreSQL endpoints, resilient form validation, persistent ticket ledgers, and responsive viewport stress testing."
+    },
+    {
+      "roman": "VI",
+      "title": "Launch Calibration & Handoff",
+      "subtitle": "Ship flagship build",
+      "detail": "Execute Design KOL polish pass, Lighthouse & 60fps audit, clean repository documentation, and live production deployment."
+    }
+  ],
+  "craftMatrix": [
+    {
+      "phase": "Phase 1",
+      "title": "Game & Web UI Foundations",
+      "items": [
+        {
+          "title": "Cognitive Load Triage",
+          "tag": "UX AUDIT",
+          "rotated": false
+        },
+        {
+          "title": "Blueprint Grid Discipline",
+          "tag": "LAYOUT",
+          "rotated": false
+        },
+        {
+          "title": "Typographic Telemetry Scale",
+          "tag": "TYPE",
+          "rotated": false
+        },
+        {
+          "title": "First-Glance Action Hierarchy",
+          "tag": "CLARITY",
+          "rotated": false
+        }
+      ]
+    },
+    {
+      "phase": "Phase 2",
+      "title": "Neo-Future Vector & Chamfered Geometry",
+      "items": [
+        {
+          "title": "45° Concave Corner-Cut Cards",
+          "tag": "GEOMETRY",
+          "rotated": true
+        },
+        {
+          "title": "Hexagonal Pill CTA Brackets",
+          "tag": "SIGNATURE",
+          "rotated": false
+        },
+        {
+          "title": "Gold & Obsidian Hairline Framing",
+          "tag": "STROKE",
+          "rotated": false
+        },
+        {
+          "title": "Precision SVG Iconography",
+          "tag": "VECTOR",
+          "rotated": false
+        }
+      ]
+    },
+    {
+      "phase": "Phase 3",
+      "title": "Diegetic HUD & Spatial Navigation",
+      "items": [
+        {
+          "title": "Zero-Clutter Radial Selectors",
+          "tag": "HUD",
+          "rotated": false
+        },
+        {
+          "title": "Astra Codex Lore Architecture",
+          "tag": "CODEX",
+          "rotated": false
+        },
+        {
+          "title": "Gamepad & Pointer Dual Parity",
+          "tag": "INPUT",
+          "rotated": false
+        },
+        {
+          "title": "Safe-Zone Responsive Anchoring",
+          "tag": "SPATIAL",
+          "rotated": false
+        }
+      ]
+    },
+    {
+      "phase": "Phase 4",
+      "title": "Dual-Surface Light & Dark Token Architecture",
+      "items": [
+        {
+          "title": "Alabaster Parchment Editorial Mode",
+          "tag": "LIGHT UI",
+          "rotated": false
+        },
+        {
+          "title": "Obsidian Holographic Dark Mode",
+          "tag": "DARK UI",
+          "rotated": false
+        },
+        {
+          "title": "WCAG AA/AAA Luminance Pairing",
+          "tag": "CONTRAST",
+          "rotated": false
+        },
+        {
+          "title": "Semantic CSS Variable Graph",
+          "tag": "TOKENS",
+          "rotated": false
+        }
+      ]
+    },
+    {
+      "phase": "Phase 5",
+      "title": "Motion Physics & Fiber-Optic Feedback",
+      "items": [
+        {
+          "title": "Neon-Cyan Conduit Node Links",
+          "tag": "PROGRESS",
+          "rotated": false
+        },
+        {
+          "title": "Snappy 180ms Detent Transitions",
+          "tag": "MOTION",
+          "rotated": false
+        },
+        {
+          "title": "Tactile Hover Bracket Glow",
+          "tag": "MICRO-UX",
+          "rotated": false
+        },
+        {
+          "title": "Reduced-Motion Fallbacks",
+          "tag": "A11Y",
+          "rotated": false
+        }
+      ]
+    },
+    {
+      "phase": "Phase 6",
+      "title": "Design-to-Code Component Engineering",
+      "items": [
+        {
+          "title": "Zero-Bloat ES Module Primitives",
+          "tag": "ESM",
+          "rotated": false
+        },
+        {
+          "title": "Clip-Path Responsive Scaling",
+          "tag": "CSS",
+          "rotated": false
+        },
+        {
+          "title": "Interactive Accordion & Modal States",
+          "tag": "STATE",
+          "rotated": false
+        },
+        {
+          "title": "Sub-Second Bundle Performance",
+          "tag": "SPEED",
+          "rotated": false
+        }
+      ]
+    },
+    {
+      "phase": "Phase 7",
+      "title": "AI Workspace & Telemetry Visualization",
+      "items": [
+        {
+          "title": "Live Sprint Slot Telemetry",
+          "tag": "DATA",
+          "rotated": false
+        },
+        {
+          "title": "Neon Postgres Persistence Layer",
+          "tag": "DATABASE",
+          "rotated": false
+        },
+        {
+          "title": "Agentic Workflow Node Graphs",
+          "tag": "AI UI",
+          "rotated": false
+        },
+        {
+          "title": "Auditable Ticket Transmission API",
+          "tag": "BACKEND",
+          "rotated": false
+        }
+      ]
+    },
+    {
+      "phase": "Phase 8",
+      "title": "Flagship Production & Design KOL Polish",
+      "items": [
+        {
+          "title": "Design KOL Pixel-Precision Audit",
+          "tag": "CRAFT",
+          "rotated": true
+        },
+        {
+          "title": "Cross-Viewport Visual QA Sweep",
+          "tag": "QA",
+          "rotated": false
+        },
+        {
+          "title": "Launch Kit & Social Showcase Cards",
+          "tag": "SHIP",
+          "rotated": false
+        },
+        {
+          "title": "Post-Launch Telemetry Iteration",
+          "tag": "GROWTH",
+          "rotated": false
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "number": 1,
+      "question": "Who actually designs and ships my project during Sprint #06?",
+      "answer": "Every Sprint #06 engagement is led directly by our senior principal trio—architecture planning, Neo-Future Vector visual direction, and production frontend/API engineering—with zero junior handoffs or agency bloat."
+    },
+    {
+      "number": 2,
+      "question": "Can you adapt the Neo-Future Vector style to our existing brand palette?",
+      "answer": "Yes. While our signature showcases pair Light Alabaster parchment with Dark Obsidian cyan instrumentation, we extract your brand DNA in Stage I (Interface Audit & Vision Lock) and compile custom color, type, and geometry tokens."
+    },
+    {
+      "number": 3,
+      "question": "How long does a typical Design & Build sprint take?",
+      "answer": "Flagship web portals and design systems ship in 3 to 5 weeks. Full RPG HUD suites or spatial AI workspaces typically span 4 to 8 weeks, paced with weekly async video drops and live sync checkpoints across UTC+7 and UTC+0."
+    },
+    {
+      "number": 4,
+      "question": "What deliverables and source code do we own at handoff?",
+      "answer": "You receive 100% ownership of the Figma variable library, vector assets, production frontend codebase, API routes, and Neon PostgreSQL DDL/migration files—cleanly documented and ready for your internal team."
+    },
+    {
+      "number": 5,
+      "question": "Do you work with both game studios and AI / SaaS startups?",
+      "answer": "Yes. Our methodology bridges diegetic game HUD clarity and high-conversion SaaS ergonomics—making it ideal for game portals, spatial AI consoles, developer tools, and flagship product launches."
+    },
+    {
+      "number": 6,
+      "question": "How do the 2 early slots for SPRINT #06 work?",
+      "answer": "Each quarterly cohort is capped at 6 active partner teams to protect craft depth. Securing one of the 2 remaining January 9, 2027 slots locks your kickoff date, dedicated weekly sync window, and custom scope blueprint."
+    },
+    {
+      "number": 7,
+      "question": "What happens after I submit a transmission through the contact conduit?",
+      "answer": "Your brief is persisted immediately with a unique NEON-2027 tracking ticket. Within 24 hours, you receive a tailored technical/visual audit outline and proposed Sprint #06 slot confirmation."
+    }
+  ],
+  "transmissions": []
+}

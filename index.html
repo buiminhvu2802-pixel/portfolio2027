@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio 2027 — Cyber-Architect Game &amp; Web UI</title>
+  <meta name="description" content="Portfolio 2027 by MinhVu — Neo-Future Cyber-Architect crafting artistic Game HUDs, Spatial AI workspaces, and Web UI systems without generic templates.">
+  <meta name="theme-color" content="#12141C">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./src/styles/index.css?v=2">
+  <style>
+    /* Structural layout helpers complementary to /src/styles/index.css */
+    [hidden] { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .header-socials {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hero-subtitle {
+      max-width: 56ch;
+      margin: 0 0 1.35rem;
+      color: var(--z-muted);
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+    }
+
+    .hero-line {
+      display: block;
+    }
+
+    .hero-star-icon {
+      display: inline-flex;
+      vertical-align: middle;
+      width: 0.78em;
+      height: 0.78em;
+      margin-inline: 0.12em;
+      filter: drop-shadow(0 0 10px rgba(44, 229, 216, 0.55));
+    }
+
+    .hero-sprint-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .countdown-label {
+      color: var(--z-muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero-stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(217, 182, 117, 0.28);
+    }
+
+    .hero-stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--z-muted);
+    }
+
+    .hero-stage-badge .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan-deep);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .stage-mode-btn {
+      padding: 0.4rem 0.85rem;
+      border: 1px solid rgba(18, 20, 28, 0.35);
+      background: rgba(18, 20, 28, 0.9);
+      color: var(--ivory-crisp);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
+      transition: border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .stage-mode-btn:hover,
+    .stage-mode-btn[aria-pressed="true"] {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 14px rgba(44, 229, 216, 0.25);
+    }
+
+    .hero-canvas-frame {
+      position: relative;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-svg-mount {
+      width: 100%;
+    }
+
+    .hero-concept-img {
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(217, 182, 117, 0.45);
+      box-shadow: 0 14px 32px rgba(18, 20, 28, 0.18);
+    }
+
+    .layer-inspector-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+    }
+
+    .layer-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      color: var(--ivory-crisp);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      user-select: none;
+    }
+
+    .layer-checkbox-label input[type="checkbox"] {
+      accent-color: var(--cyan);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .section-header {
+      max-width: 780px;
+      margin: 0 auto clamp(2rem, 4vw, 3.25rem);
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--z-accent-cyan);
+    }
+
+    .section-title {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-tech);
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--z-ink);
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--z-muted);
+      font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+    }
+
+    /* Codex inner framing */
+    .codex-top-meta {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(44, 229, 216, 0.24);
+    }
+
+    .codex-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0;
+    }
+
+    .codex-tab-btn {
+      padding: 0.42rem 0.85rem;
+      border: 1px solid rgba(217, 182, 117, 0.35);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--silver-beige);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      clip-path: polygon(6px 0%, 100% 0%, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0% 100%, 0% 6px);
+      transition: all var(--transition-fast);
+    }
+
+    .codex-tab-btn:hover {
+      border-color: var(--cyan);
+      color: var(--ivory-crisp);
+    }
+
+    .codex-tab-btn.active {
+      background: rgba(44, 229, 216, 0.18);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 14px rgba(44, 229, 216, 0.24);
+    }
+
+    .codex-detail-box {
+      padding: 1.1rem 1.2rem;
+      background: rgba(12, 15, 24, 0.65);
+      border: 1px solid rgba(44, 229, 216, 0.24);
+      border-left: 3px solid var(--cyan);
+    }
+
+    .codex-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .codex-nav-btn {
+      padding: 0.45rem 0.95rem;
+      border: 1px solid rgba(217, 182, 117, 0.45);
+      background: rgba(23, 26, 36, 0.9);
+      color: var(--ivory-crisp);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .codex-nav-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Bento visual viewport & interactive overlays */
+    .bento-visual-frame {
+      position: relative;
+      min-height: 158px;
+      padding: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(12, 14, 21, 0.75);
+      border: 1px solid rgba(217, 182, 117, 0.22);
+      overflow: hidden;
+    }
+
+    .bento-visual-frame svg {
+      width: 100%;
+      max-height: 165px;
+      height: auto;
+    }
+
+    .safe-zone-guides {
+      position: absolute;
+      inset: 12px;
+      border: 1.5px dashed var(--cyan);
+      background: rgba(44, 229, 216, 0.06);
+      pointer-events: none;
+      display: none;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 0.35rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+    }
+
+    .bento-visual-frame.safe-zone-active .safe-zone-guides {
+      display: flex;
+    }
+
+    /* Projects & Scroll Frame */
+    .scroll-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--z-border);
+    }
+
+    .price-seal-tilted {
+      transform: rotate(-2.5deg);
+    }
+
+    .case-explorer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 2.5rem 0 1.25rem;
+    }
+
+    .case-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .case-filter-btn {
+      padding: 0.38rem 0.85rem;
+      border: 1px solid var(--z-border);
+      background: var(--z-surface);
+      color: var(--z-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .case-filter-btn.active,
+    .case-filter-btn:hover {
+      border-color: var(--cyan-deep);
+      color: var(--z-ink);
+      background: rgba(44, 229, 216, 0.14);
+    }
+
+    /* Showcase concept sheets & telemetry row */
+    .showcase-img-wrap {
+      overflow: hidden;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(217, 182, 117, 0.28);
+      background: #0D0F15;
+      aspect-ratio: 16 / 9;
+    }
+
+    .showcase-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-med);
+    }
+
+    .perspective-card:hover .showcase-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .showcase-meta-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+      align-items: stretch;
+    }
+
+    .telemetry-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 1.4rem 1.5rem;
+      background: var(--z-surface);
+      border: 1px solid rgba(44, 229, 216, 0.32);
+      box-shadow: var(--z-shadow);
+    }
+
+    /* Conduit controls & doors */
+    .conduit-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .shoji-door-emblem {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0.65rem 1.1rem;
+      border: 1px solid rgba(217, 182, 117, 0.35);
+      background: rgba(18, 20, 28, 0.72);
+    }
+
+    /* Contact & Footer */
+    .contact-section {
+      position: relative;
+      padding: clamp(3.5rem, 7vw, 6rem) 0;
+    }
+
+    .contact-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .contact-row-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 1rem;
+    }
+
+    .footer-cta-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.35rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .footer-holo-drone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: float-drone 4.6s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(44, 229, 216, 0.35));
+    }
+
+    .case-modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(217, 182, 117, 0.45);
+      background: #12141C;
+      color: var(--ivory-crisp);
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .case-modal-close:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    @media (max-width: 1080px) {
+      .floating-header {
+        flex-wrap: wrap;
+      }
+      .sticky-drone-nav {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .drone-ear-label {
+        display: none;
+      }
+      #nav-cta.chamfer-btn {
+        width: auto;
+        min-height: 40px;
+        padding: 0.48rem 2.1rem;
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="sr-only">Skip to main content</a>
+
+  <!-- ======================================================================
+       PERSISTENT CHROME: TOP FLOATING HEADER + DRONE NAV + VIEWPORT ORNAMENTS
+       ====================================================================== -->
+  <header id="top-nav" class="floating-header" role="banner">
+    <a href="#hero" id="nav-logo" class="shield-logo-btn" aria-label="Portfolio 2027 Home">
+      <svg width="18" height="20" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+        <path d="M12 1.5L22 5.5V14C22 19.5 17.5 23.3 12 24.8C6.5 23.3 2 19.5 2 14V5.5L12 1.5Z" stroke="#2CE5D8" stroke-width="1.8"/>
+        <polygon points="12,6 16.5,12.5 12,19 7.5,12.5" fill="#D9B675"/>
+      </svg>
+      <span>MV27</span>
+    </a>
+
+    <nav id="drone-side-nav" class="sticky-drone-nav" aria-label="Section navigation">
+      <a href="#hero" id="pill-hero" class="drone-pill active" data-section="hero">Hero</a>
+      <a href="#codex" id="pill-codex" class="drone-pill" data-section="codex">Codex</a>
+      <a href="#skillset" id="pill-skills" class="drone-pill" data-section="skillset">Skills</a>
+      <a href="#projects" id="pill-cases" class="drone-pill" data-section="projects">Cases</a>
+      <a href="#conduit" id="pill-conduit" class="drone-pill" data-section="conduit">Conduit</a>
+      <a href="#faq" id="pill-faq" class="drone-pill" data-section="faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="header-socials" aria-label="Community and code channels">
+        <a href="https://instagram.com" id="social-instagram" class="drone-ear-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1"/>
+          </svg>
+          <span class="drone-ear-label">IG</span>
+        </a>
+        <a href="https://github.com/buiminhvu2802-pixel" id="social-github" class="drone-ear-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          <span class="drone-ear-label">GH</span>
+        </a>
+        <a href="https://discord.com" id="social-discord" class="drone-ear-btn" target="_blank" rel="noopener noreferrer" aria-label="Discord Cyber Garden">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M8.5 14.5A1.5 1.5 0 1 0 8.5 11.5a1.5 1.5 0 0 0 0 3Zm7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/>
+            <path d="M20 7.5A16 16 0 0 0 15.5 6l-.7 1.4a13 13 0 0 0-5.6 0L8.5 6A16 16 0 0 0 4 7.5C2.3 11.1 1.9 14.7 2.4 18.2A16.5 16.5 0 0 0 7.5 20l1.1-1.5m6.8 0L16.5 20a16.5 16.5 0 0 0 5.1-1.8c.6-4.1-.2-7.6-1.6-10.7Z"/>
+          </svg>
+          <span class="drone-ear-label">DC</span>
+        </a>
+      </div>
+
+      <button type="button" id="nav-cta" class="chamfer-btn chamfer-btn-primary">Initialize!</button>
+    </div>
+  </header>
+
+  <div class="corner-cloud-left" aria-hidden="true">
+    <svg width="120" height="44" viewBox="0 0 120 44" fill="none">
+      <path d="M4 38H88L104 24H116M12 30H64L74 20H92" stroke="#D9B675" stroke-width="1.4" opacity="0.7"/>
+      <circle cx="116" cy="24" r="2.5" fill="#2CE5D8"/>
+    </svg>
+  </div>
+  <div class="corner-cloud-right" aria-hidden="true">
+    <svg width="120" height="44" viewBox="0 0 120 44" fill="none">
+      <path d="M116 38H32L16 24H4M108 30H56L46 20H28" stroke="#D9B675" stroke-width="1.4" opacity="0.7"/>
+      <circle cx="4" cy="24" r="2.5" fill="#2CE5D8"/>
+    </svg>
+  </div>
+  <div class="bottom-core-emblem" aria-hidden="true">NEO-VECTOR // SPRINT #06</div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         SECTION 1: HERO (.zone-light .hero-section)
+         ==================================================================== -->
+    <section id="hero" class="zone-light hero-section" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">NEO-FUTURE GAME &amp; WEB UI ARCHITECT</div>
+          <h1 id="hero-heading" class="hero-title">
+            <span class="hero-line">Artistic <span class="hero-title-accent">Interface</span></span>
+            <span class="hero-line">Systems
+              <svg class="hero-star-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <polygon points="16,2 20,12 30,16 20,20 16,30 12,20 2,16 12,12" fill="#2CE5D8" stroke="#0E8A82" stroke-width="1.5"/>
+                <polygon points="16,8 18.5,13.5 24,16 18.5,18.5 16,24 13.5,18.5 8,16 13.5,13.5" fill="#FAF9F5"/>
+              </svg>
+              Without
+            </span>
+            <span class="hero-line">Generic Templates</span>
+          </h1>
+          <p class="hero-subtitle">
+            Bespoke diegetic Game HUDs, Spatial AI command decks, and Neo-Future web portals engineered from first-principles vector geometry and live telemetry.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" id="btn-hero-codex" class="chamfer-btn chamfer-btn-secondary">Is this your product?</button>
+            <button type="button" id="btn-hero-sprint" class="chamfer-btn chamfer-btn-primary">Explore Cases!</button>
+          </div>
+
+          <div class="hero-sprint-meta">
+            <div class="countdown-pill" aria-label="Countdown to Sprint 06 Q1 2027 kickoff">
+              <span class="countdown-label">Q1 LAUNCH</span>
+              <span id="hero-countdown">00:00:00:00</span>
+            </div>
+            <span class="ribbon-tag">Sprint #06 Early Booking Open!</span>
+          </div>
+        </div>
+
+        <div id="hero-visual-stage" class="hero-visual-stage" aria-label="Interactive Cyber-Architect vector rig and concept stage">
+          <div class="hero-stage-toolbar">
+            <span id="hero-mode-readout" class="hero-stage-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>VECTOR SVG RIG // LIVE</span>
+            </span>
+            <button type="button" id="btn-toggle-art-mode" class="stage-mode-btn" aria-pressed="false">
+              Concept Art Preview
+            </button>
+          </div>
+
+          <div class="hero-canvas-frame">
+            <div id="hero-svg-mount" class="hero-svg-mount" aria-label="Cyber-Architect Interactive SVG Rig"></div>
+            <img
+              id="hero-concept-img"
+              src="./public/assets/hero-concept.jpg"
+              alt="Portfolio 2027 Cyber-Architect Concept Art Sheet"
+              class="hero-concept-img"
+              hidden
+            >
+          </div>
+
+          <div class="hero-rig-controls" aria-label="Vector layer inspection toggles">
+            <span>LAYER INSPECTOR:</span>
+            <div class="layer-inspector-group">
+              <label class="layer-checkbox-label">
+                <input type="checkbox" id="toggle-layer-fill" checked>
+                <span>Fill</span>
+              </label>
+              <label class="layer-checkbox-label">
+                <input type="checkbox" id="toggle-layer-holo" checked>
+                <span>Holo</span>
+              </label>
+              <label class="layer-checkbox-label">
+                <input type="checkbox" id="toggle-layer-orbit" checked>
+                <span>Orbit</span>
+              </label>
+              <label class="layer-checkbox-label">
+                <input type="checkbox" id="toggle-layer-bezier">
+                <span>Bezier</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: TECH STACK STRIP (.zone-light .stack-section)
+         ==================================================================== -->
+    <section id="stack" class="zone-light stack-section" aria-label="Core engineering and design stack">
+      <div class="stack-row">
+        <span class="chamfer-pill-badge">01 · Figma</span>
+        <span class="chamfer-pill-badge">02 · React 19</span>
+        <span class="chamfer-pill-badge">03 · Next.js</span>
+        <span class="chamfer-pill-badge">04 · Neon DB</span>
+        <span class="chamfer-pill-badge">05 · Three.js</span>
+        <span class="chamfer-pill-badge">06 · Framer</span>
+        <span class="chamfer-pill-badge">07 · TypeScript</span>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: ASTRA CODEX & ANOMALY DIAGNOSTICS (.zone-light .codex-section)
+         ==================================================================== -->
+    <section id="codex" class="zone-light codex-section" aria-labelledby="codex-heading">
+      <div class="container">
+        <div class="codex-book">
+          <div class="codex-top-meta">
+            <span class="codex-ribbon">SYS // ONLINE</span>
+            <span class="codex-handnote">No AI Slop / Pure Vector Craft</span>
+            <span class="codex-gear" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="3.5"/>
+                <path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="codex-page">
+            <span class="section-eyebrow" style="color: var(--cyan);">ASTRA CODEX // DIAGNOSTIC ARCHIVE</span>
+            <h2 id="codex-heading" class="section-title" style="color: var(--ivory-crisp); font-size: clamp(1.45rem, 2.5vw, 2.05rem);">
+              Have you also struggled with these interface anomalies?
+            </h2>
+
+            <div id="codex-tabs" class="codex-tabs" role="tablist" aria-label="Interface anomaly tabs"></div>
+
+            <div id="codex-detail-mount" class="codex-detail-box" aria-live="polite">
+              Loading diagnostic codex...
+            </div>
+          </div>
+
+          <div class="codex-page">
+            <div id="codex-card-stack" aria-live="polite"></div>
+            <div class="codex-controls">
+              <button type="button" id="btn-codex-prev" class="codex-nav-btn">&larr; Prev Anomaly</button>
+              <span id="codex-counter" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--gold);">01 / 04</span>
+              <button type="button" id="btn-codex-next" class="codex-nav-btn">Next Anomaly &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: SKILLSET & 6-CARD DARK BENTO (.zone-light .skillset-section)
+         ==================================================================== -->
+    <section id="skillset" class="zone-light skillset-section" aria-labelledby="skillset-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">INTERACTIVE CRAFT TELEMETRY</span>
+          <h2 id="skillset-heading" class="section-title">Design should not feel generic</h2>
+          <p class="section-sub">Engineered across 500,000+ user sessions in Web &amp; Game UI</p>
+        </div>
+
+        <div id="bento-grid-mount" class="bento-grid"></div>
+
+        <div class="experience-banner">
+          <div>
+            <span class="section-eyebrow" style="margin-bottom: 0.25rem;">FLAGSHIP VELOCITY</span>
+            <p style="margin: 0; font-family: var(--font-tech); font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 700;">
+              12+ Years of Craft Condensed into your 2-Month Flagship Sprint :3
+            </p>
+          </div>
+          <a href="#contact-section" id="btn-banner-book" class="chamfer-btn chamfer-btn-primary">Reserve Slot</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: LIVE SPRINT & FLAGSHIP CASE STUDIES (.zone-light .projects-section)
+         ==================================================================== -->
+    <section id="projects" class="zone-light projects-section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="scroll-frame">
+          <div class="scroll-head">
+            <div>
+              <span class="section-eyebrow">COHORT TELEMETRY &amp; CASE EXPLORER</span>
+              <h2 id="projects-heading" class="section-title" style="margin-bottom: 0;">Live Sprint &amp; Flagship Works</h2>
+            </div>
+            <span class="price-seal-tag price-seal-tilted">2 Q1 Sprint Slots Only! Custom</span>
+          </div>
+
+          <div id="cohort-grid-mount" class="cohort-grid"></div>
+
+          <div class="feature-pills-grid" style="margin-top: 1.5rem;" aria-label="Sprint core guarantees">
+            <span class="chamfer-pill-badge">100% Vector Craft</span>
+            <span class="chamfer-pill-badge">Design + Production Code</span>
+            <span class="chamfer-pill-badge">Weekly Sync + Async Drops</span>
+            <span class="chamfer-pill-badge">Neon DB Persistence</span>
+            <span class="chamfer-pill-badge">Dual-Theme Token Spec</span>
+            <span class="chamfer-pill-badge">Zero Agency Handoffs</span>
+          </div>
+
+          <div class="case-explorer-head">
+            <div>
+              <h3 style="margin: 0; font-family: var(--font-tech); font-size: 1.35rem;">Flagship Case Studies</h3>
+              <p style="margin: 0.25rem 0 0; color: var(--z-muted); font-size: 0.9rem;">Select any project dossier to inspect architecture, stack, and measurable impact.</p>
+            </div>
+            <div id="case-filter-bar" class="case-filter-bar" role="group" aria-label="Filter case studies by discipline">
+              <button type="button" class="case-filter-btn active" data-category="ALL">All Works</button>
+              <button type="button" class="case-filter-btn" data-category="Game HUD">Game HUD</button>
+              <button type="button" class="case-filter-btn" data-category="Spatial AI">Spatial AI</button>
+              <button type="button" class="case-filter-btn" data-category="Design">Design Systems</button>
+              <button type="button" class="case-filter-btn" data-category="Web">Web Portals</button>
+            </div>
+          </div>
+
+          <div id="case-grid-mount" class="case-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: 3D SHOWCASE & GLOBAL TELEMETRY (.zone-dark .showcase-section)
+         ==================================================================== -->
+    <section id="showcase" class="zone-dark showcase-section" aria-labelledby="showcase-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">CONCEPT SHEETS &amp; COMMUNITY</span>
+          <h2 id="showcase-heading" class="section-title">Built for 500k+ players &amp; web users across the globe</h2>
+          <p class="section-sub">Dual-polarity visual engineering across flagship game worlds, design systems, and live operator workspaces.</p>
+        </div>
+
+        <div class="perspective-showcase">
+          <article class="perspective-card">
+            <div class="showcase-img-wrap">
+              <img src="./public/assets/hero-concept.jpg" alt="Cyber-Architect Hero Concept Art Direction" loading="lazy">
+            </div>
+            <span class="telemetry-pill" style="margin-bottom: 0.65rem;">SHEET 01 // HERO DIRECTION</span>
+            <h3 style="margin: 0 0 0.4rem; font-family: var(--font-tech); font-size: 1.15rem;">Project Neo-Sphere Rig</h3>
+            <p style="margin: 0; color: var(--z-muted); font-size: 0.92rem;">Alabaster blueprint backdrop fused with holographic cyan visors, orbital geometry, and live telemetry cards.</p>
+          </article>
+
+          <article class="perspective-card">
+            <div class="showcase-img-wrap">
+              <img src="./public/assets/chibi-cards.jpg" alt="Chibi Anomaly Diagnostic Cards" loading="lazy">
+            </div>
+            <span class="telemetry-pill" style="margin-bottom: 0.65rem;">SHEET 02 // ANOMALY DECK</span>
+            <h3 style="margin: 0 0 0.4rem; font-family: var(--font-tech); font-size: 1.15rem;">Diagnostic Chibi Cards</h3>
+            <p style="margin: 0; color: var(--z-muted); font-size: 0.92rem;">Octagonal chamfer frames pairing expressive character art with razor-sharp UX problem diagnostics.</p>
+          </article>
+
+          <article class="perspective-card">
+            <div class="showcase-img-wrap">
+              <img src="./public/assets/ui-sheet.jpg" alt="Light and Dark Dual-Surface UI Component Kit" loading="lazy">
+            </div>
+            <span class="telemetry-pill" style="margin-bottom: 0.65rem;">SHEET 03 // COMPONENT KIT</span>
+            <h3 style="margin: 0 0 0.4rem; font-family: var(--font-tech); font-size: 1.15rem;">Dual-Polarity HUD System</h3>
+            <p style="margin: 0; color: var(--z-muted); font-size: 0.92rem;">Hexagonal chamfered pill CTAs, concave corner-cut HUD cards, Astra Codex, and fiber-optic conduit rails.</p>
+          </article>
+        </div>
+
+        <div class="showcase-meta-row">
+          <div class="community-card">
+            <span class="telemetry-pill" style="margin-bottom: 0.65rem;">LIVE GUILD NETWORK</span>
+            <h3 style="margin: 0 0 0.35rem; font-family: var(--font-tech); font-size: 1.2rem;">
+              MinhVu's Cyber Garden &middot; 1,424 Online &middot; 8,920 Members
+            </h3>
+            <p style="margin: 0; color: var(--z-muted); font-size: 0.92rem;">
+              Designers, technical artists, and game UI engineers dissecting HUD telemetry, vector rigs, and production code drops.
+            </p>
+          </div>
+
+          <div class="telemetry-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--gold); letter-spacing: 0.08em;">ORCHESTRATOR TELEMETRY</span>
+              <span id="orchestrator-telemetry" class="telemetry-pill">SYNCING CORE...</span>
+            </div>
+            <p id="orchestrator-meta-detail" style="margin: 0; color: var(--z-muted); font-family: var(--font-mono); font-size: 0.78rem;">
+              Awaiting live handshake from /api/health...
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 7: MECHA-SHOJI AIRLOCK & MISSION CONDUIT (.zone-dark .conduit-section)
+         ==================================================================== -->
+    <section id="conduit" class="zone-dark conduit-section" aria-labelledby="conduit-heading">
+      <div class="container">
+        <div class="conduit-header-row">
+          <div>
+            <span class="section-eyebrow">STAGE I &rarr; STAGE VI</span>
+            <h2 id="conduit-heading" class="section-title" style="margin-bottom: 0;">2 Months of Interface Transformation</h2>
+          </div>
+          <button type="button" id="btn-toggle-airlock" class="chamfer-btn chamfer-btn-dark" aria-expanded="false">
+            Engage Airlock Doors
+          </button>
+        </div>
+
+        <div id="mecha-shoji-wrapper" class="mecha-shoji-wrapper">
+          <div class="mecha-shoji-door left" aria-hidden="true">
+            <span class="shoji-door-emblem">SHOJI // SECTOR-L</span>
+          </div>
+          <div class="mecha-shoji-door right" aria-hidden="true">
+            <span class="shoji-door-emblem">SHOJI // SECTOR-R</span>
+          </div>
+
+          <div class="conduit-book">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <span class="telemetry-pill">FIBER-OPTIC LINKED</span>
+              <span id="conduit-progress-label" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--cyan); letter-spacing: 0.08em;">
+                MISSION PROGRESS (1/6)
+              </span>
+            </div>
+
+            <div class="conduit-track" role="tablist" aria-label="2-Month Transformation Conduit Stages">
+              <div id="conduit-line-fill" class="conduit-line-fill" style="width: 0%;"></div>
+              <div id="conduit-nodes-mount" style="display: flex; width: 100%; justify-content: space-between; align-items: center; position: relative; z-index: 3;"></div>
+            </div>
+
+            <div id="conduit-detail-mount" class="conduit-detail-card" aria-live="polite">
+              Initializing fiber-optic conduit...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 8: 8-PHASE CRAFT MATRIX (.zone-dark .matrix-section)
+         ==================================================================== -->
+    <section id="matrix" class="zone-dark matrix-section" aria-labelledby="matrix-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">32 PRECISION DELIVERABLES</span>
+          <h2 id="matrix-heading" class="section-title">8-Phase Craft Matrix</h2>
+          <p class="section-sub">Every cognitive audit, chamfer primitive, motion curve, and Neon DB contract mapped across 8 deterministic phases.</p>
+        </div>
+
+        <div id="matrix-grid-mount" class="matrix-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 9: FAQ ACCORDION (.zone-dark .faq-section)
+         ==================================================================== -->
+    <section id="faq" class="zone-dark faq-section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">BRIEFING PROTOCOL</span>
+          <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <p class="section-sub">Clear sprint scope, handoff ownership, and technical integration details before you transmit.</p>
+        </div>
+
+        <div id="faq-list-mount" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 10: CONTACT TRANSMISSION CONDUIT (.zone-dark .contact-section)
+         ==================================================================== -->
+    <section id="contact-section" class="zone-dark contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-panel">
+          <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;">
+            <div>
+              <span class="telemetry-pill" style="margin-bottom: 1rem;">SPRINT #06 // DIRECT UPLINK</span>
+              <h2 id="contact-heading" class="section-title" style="font-size: clamp(1.8rem, 3.2vw, 2.6rem);">
+                Initialize Your Q1 2027 Transmission
+              </h2>
+              <p style="color: var(--z-muted); margin: 0 0 1.25rem;">
+                Submit your product brief, interface anomaly, or game HUD scope. Every transmission is persisted directly to our Neon ticket ledger with a verified <code style="color: var(--cyan); font-family: var(--font-mono);">NEON-2027-XXXX</code> receipt.
+              </p>
+            </div>
+
+            <div style="padding: 1.15rem; border: 1px solid var(--z-border); background: rgba(18, 20, 28, 0.55);">
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 0.4rem;">
+                ACTIVE COHORT WINDOW
+              </div>
+              <div style="font-family: var(--font-tech); font-size: 1.08rem; font-weight: 700;">
+                Sprint #06 &middot; Starts January 9, 2027 &middot; 2 Slots Remaining
+              </div>
+              <div style="font-size: 0.86rem; color: var(--z-muted); margin-top: 0.35rem;">
+                Response SLA: &lt; 24 hours with a tailored visual &amp; architecture outline.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="contact-row-2">
+                <div class="contact-field">
+                  <label for="input-name" class="contact-label">Commander / Name *</label>
+                  <input type="text" id="input-name" name="name" class="neon-input" required placeholder="Alex Mercer">
+                </div>
+                <div class="contact-field">
+                  <label for="input-email" class="contact-label">Comm Frequency / Email *</label>
+                  <input type="email" id="input-email" name="email" class="neon-input" required placeholder="alex@studio.io">
+                </div>
+              </div>
+
+              <div class="contact-row-2">
+                <div class="contact-field">
+                  <label for="input-project-type" class="contact-label">Mission Scope</label>
+                  <select id="input-project-type" name="projectType" class="neon-input">
+                    <option value="Custom Sprint">Custom Sprint (#06)</option>
+                    <option value="Game HUD & Spatial UI">Game HUD &amp; Spatial UI</option>
+                    <option value="Spatial AI Workspace">Spatial AI Workspace</option>
+                    <option value="Design System 2027">Design System 2027</option>
+                    <option value="Interactive Web Portal">Interactive Web Portal</option>
+                  </select>
+                </div>
+                <div class="contact-field">
+                  <label for="input-timeline" class="contact-label">Target Launch Window</label>
+                  <select id="input-timeline" name="timeline" class="neon-input">
+                    <option value="Q1 2027 (Jan 9 Sprint #06)">Q1 2027 (Jan 9 Sprint #06)</option>
+                    <option value="Q1 2027 (February Window)">Q1 2027 (February Window)</option>
+                    <option value="Q2 2027">Q2 2027</option>
+                    <option value="Immediate UX Audit">Immediate UX Audit</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="contact-field">
+                <label for="input-message" class="contact-label">Mission Brief &amp; Anomalies *</label>
+                <textarea id="input-message" name="message" rows="4" minlength="5" class="neon-input" required placeholder="Describe your game HUD, AI workspace, or flagship portal goals..."></textarea>
+              </div>
+
+              <button type="submit" id="btn-submit-contact" class="chamfer-btn chamfer-btn-primary">
+                Transmit Brief
+              </button>
+
+              <div id="contact-result" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       SITE FOOTER (.zone-dark .site-footer)
+       ====================================================================== -->
+  <footer id="footer" class="zone-dark site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-cta-stage">
+        <div class="footer-holo-drone" aria-hidden="true">
+          <svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <polygon points="40,8 62,22 62,54 40,68 18,54 18,22" fill="#171A24" stroke="#D9B675" stroke-width="2"/>
+            <polygon points="40,16 54,25 54,51 40,60 26,51 26,25" fill="#12141C" stroke="#2CE5D8" stroke-width="1.5"/>
+            <circle cx="40" cy="38" r="9" fill="#2CE5D8" fill-opacity="0.25" stroke="#2CE5D8" stroke-width="2"/>
+            <circle cx="40" cy="38" r="3.5" fill="#2CE5D8"/>
+            <path d="M18 30L6 24M62 30L74 24M18 46L6 52M62 46L74 52" stroke="#D9B675" stroke-width="2" stroke-linecap="round"/>
+            <path d="M32 70L40 78L48 70" stroke="#2CE5D8" stroke-width="1.5" opacity="0.8"/>
+          </svg>
+        </div>
+
+        <span class="telemetry-pill">PORTFOLIO 2027 // CYBER-ARCHITECT</span>
+        <p style="max-width: 48ch; margin: 0; color: var(--silver-beige);">
+          Ready to eliminate generic templates and ship an unforgettable interactive system?
+        </p>
+        <a href="#contact-section" id="btn-footer-cta" class="chamfer-btn chamfer-btn-primary">
+          Launch Sprint #06
+        </a>
+      </div>
+    </div>
+
+    <p class="giant-wordmark" aria-label="minhvu2027">minhvu2027</p>
+  </footer>
+
+  <!-- ======================================================================
+       CASE STUDY INSPECTOR MODAL (#case-modal-backdrop)
+       ====================================================================== -->
+  <div id="case-modal-backdrop" class="case-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="case-modal-title" aria-hidden="true">
+    <div class="case-modal zone-dark">
+      <button type="button" id="btn-close-modal" class="case-modal-close" aria-label="Close case study modal">&times;</button>
+      <div id="case-modal-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js?v=2"></script>
+</body>
+</html>
